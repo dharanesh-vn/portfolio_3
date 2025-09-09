@@ -1,0 +1,164 @@
+/* --- GOOGLE FONT IMPORT --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- CSS VARIABLES --- */
+:root {
+  --primary-color: #FFC7A7;
+  --secondary-color: #D9804C;
+  --background-color: #FFFBF7;
+  --text-color: #4A4A4A;
+  --heading-color: #333333;
+  --card-background: #FFFFFF;
+  --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  --card-hover-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --border-radius: 12px;
+}
+
+/* --- GENERAL BODY & TYPOGRAPHY --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.7;
+  margin: 0;
+  padding: 20px;
+}
+
+/* --- OVERLAY & BLUR EFFECT --- */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 251, 247, 0.4);
+  backdrop-filter: blur(5px);
+  z-index: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.App.section-active .overlay {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --- MAIN LAYOUT & CARD STYLES --- */
+.main-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.card {
+  background-color: var(--card-background);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  box-shadow: var(--card-shadow);
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+  border-left: 5px solid transparent; 
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-left-color 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--card-hover-shadow);
+  border-left-color: var(--secondary-color); 
+}
+
+/* --- MAXIMIZED CARD STATE --- */
+.card.maximized {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: 90vw;
+  max-width: 900px;
+  height: 85vh;
+  z-index: 1000;
+  overflow-y: auto;
+  cursor: default;
+  border-left-color: var(--secondary-color);
+  animation: scaleUp 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+.card.maximized:hover {
+  transform: translate(-50%, -50%) scale(1);
+  box-shadow: var(--card-shadow);
+}
+
+/* --- OPTIMIZED CLOSE BUTTON (THE FIX) --- */
+.close-btn {
+  display: none; /* Hidden by default */
+}
+
+.card.maximized .close-btn {
+  display: block;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 35px;
+  height: 35px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  transition: transform 0.3s ease;
+}
+
+.card.maximized .close-btn:hover {
+  transform: rotate(90deg);
+}
+
+/* Create the 'X' icon using pseudo-elements */
+.card.maximized .close-btn::before,
+.card.maximized .close-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70%;
+  height: 2px;
+  background-color: #888;
+  border-radius: 2px;
+}
+
+.card.maximized .close-btn::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.card.maximized .close-btn::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* --- Other styles --- */
+h1, h2, h3 { color: var(--heading-color); font-weight: 600; }
+h2 { font-size: 1.5rem; padding-bottom: 10px; border-bottom: 2px solid var(--primary-color); margin-top: 0; margin-bottom: 25px; }
+h3 { font-size: 1.1rem; color: var(--secondary-color); }
+ul { padding-left: 0; list-style-type: none; }
+li { position: relative; padding-left: 25px; margin-bottom: 10px; }
+li::before { content: '✓'; position: absolute; left: 0; color: var(--secondary-color); font-weight: bold; }
+.header { text-align: center; padding: 25px; border-radius: var(--border-radius); border-left: none; }
+.header:hover { border-left-color: transparent; }
+.header h1 { margin: 0; font-size: 3rem; font-weight: 700; }
+.contact-info { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 20px; margin-top: 15px; }
+.project, .education-item, .role-item { padding-bottom: 15px; margin-bottom: 20px; border-bottom: 1px solid #f0f0f0; }
+.project:last-child, .education-item:last-child, .role-item:last-child { border-bottom: none; }
+.stack, .institution, .period, .details { font-size: 0.9em; color: #777; font-style: italic; }
+.skill-category li { display: inline-block; background-color: var(--background-color); color: var(--secondary-color); padding: 8px 15px; border-radius: 20px; margin-right: 8px; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; border: 1px solid var(--primary-color); }
+.skill-category li::before { content: none; }
+.strengths-weaknesses-container { display: flex; gap: 20px; }
+.strengths-weaknesses-container .column { flex: 1; }
+.footer { text-align: center; padding: 25px; margin-top: 20px; color: #888; font-size: 0.9em; }
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleUp { from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 992px) { .main-layout { grid-template-columns: 1fr; } }
+@media (max-width: 576px) { .card.maximized { width: 95vw; height: 90vh; } }
